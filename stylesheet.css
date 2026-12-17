@@ -1,0 +1,213 @@
+/* Adapted from https://github.com/jonbarron/jonbarron.github.io */
+@font-face {
+  font-family: Lato;
+  font-display: swap;
+  src: url("https://fonts.gstatic.com/s/lato/v25/S6uyw4BMUTPHjx4wXiWtFCc.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: Lato;
+  font-weight: 700;
+  font-display: swap;
+  src: url("https://fonts.gstatic.com/s/lato/v25/S6u9w4BMUTPHh6UVSwiPGQ3q5d0.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: Lato;
+  font-style: italic;
+  font-display: swap;
+  src: url("https://fonts.gstatic.com/s/lato/v25/S6u8w4BMUTPHjxsAXC-qNiXg7Q.woff2") format("woff2");
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: #000;
+  background: #fff;
+  font: 14px Lato, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: #1772d0;
+  text-decoration: none;
+}
+
+a:hover,
+a:focus {
+  color: #f09228;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+h1, h2, h3 {
+  margin: 0;
+}
+
+h1 {
+  padding-top: 20px;
+  font-size: 32px;
+  font-weight: 400;
+  text-align: center;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: 22px;
+  font-weight: 400;
+}
+
+h3 {
+  font-size: inherit;
+}
+
+.page {
+  max-width: 816px;
+  margin: 0 auto;
+  padding: 8px;
+}
+
+.bio {
+  display: flex;
+  align-items: center;
+}
+
+.bio-text {
+  width: 58%;
+  padding: 20px 2.5%;
+}
+
+.bio-photo {
+  width: 37%;
+  margin: 2.5%;
+}
+
+.bio-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.bio-links a + a::before {
+  content: "/" / "";
+  margin: 0 0.4em;
+  color: #555;
+}
+
+.paper-links, footer {
+  color: #555;
+}
+
+.section-header, .papers {
+  padding: 20px;
+}
+
+.papers {
+  display: grid;
+  gap: 10px;
+}
+
+.paper {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  column-gap: 40px;
+  min-height: 160px;
+}
+
+.paper-media {
+  grid-row: span 2;
+  align-self: center;
+}
+
+.paper-info {
+  align-self: end;
+}
+
+.paper-authors {
+  text-wrap: balance;
+}
+
+@media (min-width: 340px) {
+  .paper-authors strong {
+    white-space: nowrap;
+  }
+}
+
+.paper p {
+  margin: 14px 0;
+}
+
+footer {
+  margin-top: 30px;
+  text-align: right;
+  font-size: 13px;
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 0;
+  }
+
+  .bio {
+    flex-direction: column-reverse;
+  }
+
+  .bio-text {
+    width: 100%;
+    padding: 8px 16px 20px;
+  }
+
+  .bio-photo {
+    width: min(100% - 32px, 296px);
+    margin: 20px 0 0;
+  }
+
+  h1 {
+    padding-top: 8px;
+    font-size: 28px;
+  }
+
+  .section-header, .papers {
+    padding-inline: 16px;
+  }
+
+  .paper {
+    grid-template-columns: min(30%, 104px) minmax(0, 1fr);
+    gap: 14px 16px;
+    min-height: auto;
+  }
+
+  .paper-media {
+    grid-row: auto;
+  }
+
+  .paper-info {
+    align-self: center;
+  }
+
+  .paper p {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+
+  footer {
+    padding: 0 16px;
+  }
+}
+
+@media (max-width: 680px) {
+  .bio-links {
+    gap: 8px 12px;
+  }
+
+  .bio-links a + a::before {
+    content: none;
+  }
+}
